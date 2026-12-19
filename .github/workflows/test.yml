@@ -1,0 +1,26 @@
+# GitHub ตรวจงานให้ทุกครั้งที่ push แล้วขึ้นเครื่องหมายถูกหรือกากบาทข้าง commit
+# หยุดที่ขั้นแรกที่แดง ขั้นนั้นคือ checkpoint ที่ติดอยู่
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: ตรวจ type
+        run: npm run typecheck
+      - name: กฎของระบบ (จาก Lab 2)
+        run: npx vitest run test/borrowRules.test.ts
+      - name: CP1 หน้าจอนิ่ง
+        run: npx vitest run test/app.test.tsx -t CP1
+      - name: CP2 ยืม คืน ลบ
+        run: npx vitest run test/app.test.tsx -t CP2
+      - name: CP3 ฟอร์มและข้อความ error
+        run: npx vitest run test/app.test.tsx -t CP3
+      - name: CP4 ชื่อแท็บ ซ่อนฟอร์ม และ custom hook
+        run: npx vitest run test/app.test.tsx -t CP4

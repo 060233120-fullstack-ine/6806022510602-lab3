@@ -1,0 +1,12 @@
+/* สีของแถวตามสถานะ (ให้ไว้) ใช้ใน CP1 ด้วย className="row free" หรือ "row busy" */
+.row {
+  padding: 8px 16px;
+}
+
+.free {
+  background: #e8f9f0;
+}
+
+.busy {
+  background: #fdefe3;
+}
